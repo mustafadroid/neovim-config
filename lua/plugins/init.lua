@@ -60,4 +60,37 @@ return {
       require("dap-go").setup()
     end,
   },
+
+  {
+    "ojroques/nvim-osc52",
+    lazy = false,
+    config = function()
+      local osc52 = require "osc52"
+      osc52.setup {
+        max_length = 0,
+        silent = false,
+        trim = false,
+      }
+
+      vim.g.clipboard = {
+        name = "OSC 52",
+        copy = {
+          ["+"] = function(text)
+            osc52.copy(table.concat(text, "\n"))
+          end,
+          ["*"] = function(text)
+            osc52.copy(table.concat(text, "\n"))
+          end,
+        },
+        paste = {
+          ["+"] = function()
+            return { vim.fn.getreg "+", vim.fn.getregtype "+" }
+          end,
+          ["*"] = function()
+            return { vim.fn.getreg "*", vim.fn.getregtype "*" }
+          end,
+        },
+      }
+    end,
+  },
 }

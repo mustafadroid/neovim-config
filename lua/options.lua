@@ -17,3 +17,4 @@ o.scrolloff = 8
 o.sidescrolloff = 8
 o.updatetime = 300
 o.timeoutlen = 300
+o.clipboard = "unnamedplus"
